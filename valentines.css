@@ -1,0 +1,230 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+  
+  /* BODY */
+  body {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #ffb6c1, #ffe4e1);
+  }
+  
+  /* FLOATING HEARTS */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    transform: rotate(45deg);
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+  }
+  
+  .heart::before,
+  .heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    border-radius: 50%;
+  }
+  
+  .heart::before { top: -10px; }
+  .heart::after { left: -10px; }
+  
+  @keyframes float {
+    from { transform: translateY(100vh) rotate(45deg); }
+    to { transform: translateY(-10vh) rotate(45deg); }
+  }
+  
+  /* SCENE */
+  .scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+  }
+  
+  /* PROPOSAL */
+  .proposal {
+    position: absolute;
+    top: 40px;
+    width: 100%;
+    text-align: center;
+    display: none;
+  }
+  
+  .proposal h1 {
+    color: #c2185b;
+    margin-bottom: 20px;
+  }
+  
+  /* BUTTONS */
+  .buttons {
+    position: relative;
+  }
+  
+  button {
+    padding: 10px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+  }
+  
+  #yes {
+    background: #ff4081;
+    color: white;
+    margin-right: 20px;
+  }
+  
+  #no {
+    background: #ccc;
+    position: absolute;
+  }
+  
+  /* MESSAGE */
+  .message {
+    display: none;
+    font-size: 28px;
+    color: #ad1457;
+    margin-top: 20px;
+  }
+  
+  /* STICK FIGURES */
+  .stick-man,
+  .stick-girl {
+    position: absolute;
+    bottom: 80px;
+  }
+  
+  /* MAN WALK */
+  .stick-man {
+    left: -150px;
+    animation: walk 6s forwards;
+  }
+  
+  @keyframes walk {
+    to { left: 55%; }
+  }
+  
+  /* GIRL */
+  .stick-girl {
+    right: 12%;
+  }
+  
+  /* HEAD */
+  .head {
+    width: 30px;
+    height: 30px;
+    border: 3px solid black;
+    border-radius: 50%;
+    position: relative;
+    margin: auto;
+  }
+  
+  /* EYES */
+  .eye {
+    width: 4px;
+    height: 4px;
+    background: black;
+    border-radius: 50%;
+    position: absolute;
+    top: 10px;
+  }
+  
+  .eye.left { left: 8px; }
+  .eye.right { right: 8px; }
+  
+  /* GIRL HAIR */
+  .hair {
+    position: absolute;
+    width: 40px;
+    height: 45px;
+    background: black;
+    border-radius: 50% 50% 40% 40%;
+    top: -25px;
+    left: -5px;
+    z-index: -1;
+  }
+  
+  /* BODY */
+  .body {
+    width: 3px;
+    height: 50px;
+    background: black;
+    margin: auto;
+  }
+  
+  /* ARMS */
+  .arms {
+    display: flex;
+    justify-content: space-between;
+    width: 40px;
+    margin: auto;
+  }
+  
+  .arm {
+    width: 25px;
+    height: 3px;
+    background: black;
+    position: relative;
+  }
+  
+  /* ROSE */
+  .rose {
+    position: absolute;
+    right: -18px;
+    top: -12px;
+    font-size: 20px;
+  }
+  
+  /* LEGS */
+  .legs {
+    display: flex;
+    justify-content: space-between;
+    width: 30px;
+    margin: auto;
+  }
+  
+  .leg {
+    width: 3px;
+    height: 35px;
+    background: black;
+    transform-origin: top;
+  }
+  
+  /* WALKING LEGS */
+  .walking .left-leg {
+    animation: legMove 0.6s infinite alternate;
+  }
+  
+  .walking .right-leg {
+    animation: legMove 0.6s infinite alternate-reverse;
+  }
+  
+  @keyframes legMove {
+    from { transform: rotate(20deg); }
+    to { transform: rotate(-20deg); }
+  }
+  
+  /* KNEEL */
+  .kneel .right-leg {
+    transform: rotate(90deg) translateY(10px);
+  }
+  
+  .kneel .left-leg {
+    transform: rotate(10deg);
+  }
+  
+  .kneel .right-arm {
+    animation: giveRose 1s forwards;
+  }
+  
+  @keyframes giveRose {
+    to { transform: rotate(-30deg); }
+  }
+  

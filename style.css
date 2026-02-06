@@ -1,0 +1,214 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+  
+  body {
+    height: 100vh;
+    background: linear-gradient(#ffb6c1, #ffe4e1);
+    overflow: hidden;
+  }
+  
+  .scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+  }
+  
+  /* Proposal */
+  .proposal {
+    position: absolute;
+    top: 40px;
+    width: 100%;
+    text-align: center;
+    display: none;
+  }
+  
+  .proposal h1 {
+    color: #c2185b;
+    margin-bottom: 15px;
+  }
+  
+  .buttons {
+    position: relative;
+  }
+  
+  button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  #yes {
+    background: #ff4081;
+    color: white;
+    margin-right: 20px;
+  }
+  
+  #no {
+    background: #ccc;
+    position: absolute;
+  }
+  
+  .message {
+    display: none;
+    font-size: 26px;
+    margin-top: 15px;
+    color: #ad1457;
+  }
+  
+  /* Stick figures */
+  .stick-man,
+  .stick-girl {
+    position: absolute;
+    bottom: 80px;
+  }
+  
+  /* Boy */
+  .stick-man {
+    left: 0;
+  }
+  
+  /* Girl center */
+  .stick-girl {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  /* Head */
+  .head {
+    width: 32px;
+    height: 32px;
+    border: 3px solid black;
+    border-radius: 50%;
+    position: relative;
+    margin: auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+  
+  /* CLEAN EYES (DOTS ONLY) */
+  .eye {
+    width: 5px;
+    height: 5px;
+    background: black;
+    border-radius: 50%;
+  }
+  
+  /* Hair (ponytail) */
+  .hair-line {
+    position: absolute;
+    width: 3px;
+    height: 22px;
+    background: black;
+    top: 4px;
+    right: -4px;
+  }
+  
+  .pony {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: black;
+    border-radius: 50%;
+    top: 22px;
+    right: -8px;
+  }
+  
+  /* Body */
+  .body {
+    width: 3px;
+    height: 45px;
+    background: black;
+    margin: auto;
+  }
+  
+  /* Arms */
+  .arms {
+    display: flex;
+    justify-content: space-between;
+    width: 40px;
+    margin: auto;
+  }
+  
+  .arm {
+    width: 22px;
+    height: 3px;
+    background: black;
+    position: relative;
+  }
+  
+  /* Rose */
+  .rose {
+    position: absolute;
+    right: -16px;
+    top: -12px;
+    font-size: 20px;
+  }
+  
+  /* Legs */
+  .legs {
+    display: flex;
+    justify-content: space-between;
+    width: 28px;
+    margin: auto;
+  }
+  
+  .leg {
+    width: 3px;
+    height: 32px;
+    background: black;
+    transform-origin: top;
+  }
+  
+  /* Walking */
+  .walking .leg:first-child {
+    animation: legMove 0.5s infinite alternate;
+  }
+  
+  .walking .leg:last-child {
+    animation: legMove 0.5s infinite alternate-reverse;
+  }
+  
+  @keyframes legMove {
+    from { transform: rotate(18deg); }
+    to { transform: rotate(-18deg); }
+  }
+  
+  /* Give flower */
+  .give .arm.right {
+    transform: rotate(-25deg);
+  }
+  
+  /* Kiss */
+  .kiss .head {
+    transform: rotate(-10deg) translateX(5px);
+  }
+  
+  .stick-girl.kiss .head {
+    transform: rotate(10deg) translateX(-5px);
+  }
+  
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    font-size: 18px;
+    animation: floatUp 2.5s linear forwards;
+  }
+  
+  @keyframes floatUp {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-60px);
+    }
+  }
+  
